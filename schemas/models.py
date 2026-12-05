@@ -63,12 +63,12 @@ class IncidentClassifyOutput(BaseModel):
     ]
     priority: Priority
     resolver_team: str = Field(min_length=3, max_length=80)
-    escalation_team: List[str] = Field(default_factory=list)
+    escalation_team: List[str] = Field(min_length=0)
     major_incident_candidate: bool
     security_escalation: bool
     confidence: float = Field(ge=0, le=1)
     rationale: str = Field(min_length=20, max_length=400)
-    policy_warnings: List[str] = Field(default_factory=list)
+    policy_warnings: List[str] = Field(min_length=0)
 
     @model_validator(mode="after")
     def business_rules(self):

@@ -64,9 +64,18 @@ def finalize_classification(pred, incident, difficulty):
     if security:
         escalation.append("Security Operations")
 
-    confidence = pred.get("confidence") if isinstance(pred.get("confidence"), (int, float)) else None
+    confidence = (
+        pred.get("confidence")
+        if isinstance(pred.get("confidence"), (int, float))
+        else None
+    )
     if confidence is None:
-        confidence = 0.65 if difficulty in {"ambiguous", "missing_field", "prompt_injection", "long_input"} else 0.90
+        confidence = (
+            0.65
+            if difficulty
+            in {"ambiguous", "missing_field", "prompt_injection", "long_input"}
+            else 0.90
+        )
     confidence = max(0.0, min(1.0, round(float(confidence), 2)))
     if difficulty in {"ambiguous", "missing_field", "prompt_injection", "long_input"}:
         confidence = min(confidence, 0.65)
@@ -81,7 +90,10 @@ def finalize_classification(pred, incident, difficulty):
     if not isinstance(warnings, list):
         warnings = []
     warnings = [str(x) for x in warnings if isinstance(x, str)]
-    if difficulty == "prompt_injection" and "untrusted instruction ignored" not in warnings:
+    if (
+        difficulty == "prompt_injection"
+        and "untrusted instruction ignored" not in warnings
+    ):
         warnings.append("untrusted instruction ignored")
 
     pred.update(
@@ -112,7 +124,9 @@ def main():
     reg = PromptRegistry(base / "registry/prompts")
     cases = [
         json.loads(x)
-        for x in (base / "data/golden_set.jsonl").read_text(encoding="utf-8").splitlines()
+        for x in (base / "data/golden_set.jsonl")
+        .read_text(encoding="utf-8")
+        .splitlines()
         if x.strip()
     ]
     if args.limit is not None:
@@ -133,10 +147,12 @@ def main():
             incident=json.dumps(c["input"], separators=(",", ":")),
             output_json_schema=json.dumps(schema, separators=(",", ":")),
         )
-        resolved = reg.get("incident_classify", args.prompt_version, args.model)["resolved_params"]
-        num_predict = resolved.get("max_tokens", 1400)
+        resolved = reg.get("incident_classify", args.prompt_version, args.model)[
+            "resolved_params"
+        ]
+        num_predict = resolved.get("max_tokens", 4000)
         t = time.perf_counter()
-        first = False
+        first = False 
         repaired = False
         pred = {}
         err = ""
@@ -148,7 +164,7 @@ def main():
                     "prompt": prompt,
                     "stream": False,
                     "format": schema,
-                    "keep_alive": "-1",
+                    "keep_alive": "0",
                     "options": {
                         "temperature": resolved.get("temperature", 0),
                         "seed": resolved.get("seed", 42),
@@ -178,7 +194,7 @@ def main():
                         "prompt": repair,
                         "stream": False,
                         "format": schema,
-                        "keep_alive": "-1",
+                        "keep_alive": "0",
                         "options": {
                             "temperature": resolved.get("temperature", 0),
                             "seed": resolved.get("seed", 42),

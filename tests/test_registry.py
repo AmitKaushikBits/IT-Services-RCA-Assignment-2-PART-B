@@ -38,3 +38,24 @@ def test_policy_repair_produces_valid_security_routing():
     assert pred["escalation_team"] == ["Security Operations"]
     assert pred["security_escalation"] is True
     assert len(pred["rationale"]) <= 400
+
+
+def test_classifier_schema_requires_escalation_and_warnings():
+    from pydantic import ValidationError
+    from schemas.models import IncidentClassifyOutput
+
+    base = {
+        "category": "network",
+        "priority": "P1",
+        "resolver_team": "Network Operations",
+        "major_incident_candidate": True,
+        "security_escalation": False,
+        "confidence": 0.90,
+        "rationale": "The ticket documents a site-wide network outage with high impact.",
+    }
+    try:
+        IncidentClassifyOutput.model_validate(base)
+    except ValidationError:
+        pass
+    else:
+        raise AssertionError("Missing escalation_team and policy_warnings must be rejected")

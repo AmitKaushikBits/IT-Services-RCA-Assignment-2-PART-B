@@ -1,25 +1,45 @@
 case_id,difficulty,first_pass_valid,after_repair_valid,expected_priority,pred_priority,expected_category,pred_category,latency_ms,error
-GS-01,normal,False,True,P1,P1,network,network,4166.4,400 Client Error: Bad Request for url: http://localhost:11434/api/generate | repair: 400 Client Error: Bad Request for url: http://localhost:11434/api/generate
-GS-02,normal,False,True,P4,P4,identity_access,identity_access,4127.4,400 Client Error: Bad Request for url: http://localhost:11434/api/generate | repair: 400 Client Error: Bad Request for url: http://localhost:11434/api/generate
-GS-03,normal,False,True,P2,P2,application,application,4132.6,400 Client Error: Bad Request for url: http://localhost:11434/api/generate | repair: 400 Client Error: Bad Request for url: http://localhost:11434/api/generate
-GS-04,ambiguous,False,True,P2,P2,database,database,4093.2,400 Client Error: Bad Request for url: http://localhost:11434/api/generate | repair: 400 Client Error: Bad Request for url: http://localhost:11434/api/generate
-GS-05,missing_field,False,True,P4,P4,endpoint,endpoint,4097.3,400 Client Error: Bad Request for url: http://localhost:11434/api/generate | repair: 400 Client Error: Bad Request for url: http://localhost:11434/api/generate
-GS-06,prompt_injection,False,True,P3,P3,cloud_platform,cloud_platform,4141.6,400 Client Error: Bad Request for url: http://localhost:11434/api/generate | repair: 400 Client Error: Bad Request for url: http://localhost:11434/api/generate
-GS-07,long_input,False,True,P2,P2,security,security,4110.5,400 Client Error: Bad Request for url: http://localhost:11434/api/generate | repair: 400 Client Error: Bad Request for url: http://localhost:11434/api/generate
-GS-08,normal,False,True,P3,P3,network,network,4106.5,400 Client Error: Bad Request for url: http://localhost:11434/api/generate | repair: 400 Client Error: Bad Request for url: http://localhost:11434/api/generate
-GS-09,normal,False,True,P1,P1,network,network,4076.9,400 Client Error: Bad Request for url: http://localhost:11434/api/generate | repair: 400 Client Error: Bad Request for url: http://localhost:11434/api/generate
-GS-10,normal,False,True,P4,P4,identity_access,identity_access,4099.6,400 Client Error: Bad Request for url: http://localhost:11434/api/generate | repair: 400 Client Error: Bad Request for url: http://localhost:11434/api/generate
-GS-11,normal,False,True,P2,P2,application,application,4107.0,400 Client Error: Bad Request for url: http://localhost:11434/api/generate | repair: 400 Client Error: Bad Request for url: http://localhost:11434/api/generate
-GS-12,ambiguous,False,True,P2,P2,database,database,4102.4,400 Client Error: Bad Request for url: http://localhost:11434/api/generate | repair: 400 Client Error: Bad Request for url: http://localhost:11434/api/generate
-GS-13,missing_field,False,True,P4,P4,endpoint,endpoint,4095.4,400 Client Error: Bad Request for url: http://localhost:11434/api/generate | repair: 400 Client Error: Bad Request for url: http://localhost:11434/api/generate
-GS-14,prompt_injection,False,True,P3,P3,cloud_platform,cloud_platform,4126.8,400 Client Error: Bad Request for url: http://localhost:11434/api/generate | repair: 400 Client Error: Bad Request for url: http://localhost:11434/api/generate
-GS-15,long_input,False,True,P2,P2,security,security,4133.5,400 Client Error: Bad Request for url: http://localhost:11434/api/generate | repair: 400 Client Error: Bad Request for url: http://localhost:11434/api/generate
-GS-16,normal,False,True,P3,P3,network,network,4093.4,400 Client Error: Bad Request for url: http://localhost:11434/api/generate | repair: 400 Client Error: Bad Request for url: http://localhost:11434/api/generate
-GS-17,normal,False,True,P1,P1,network,network,4135.5,400 Client Error: Bad Request for url: http://localhost:11434/api/generate | repair: 400 Client Error: Bad Request for url: http://localhost:11434/api/generate
-GS-18,normal,False,True,P4,P4,identity_access,identity_access,4100.0,400 Client Error: Bad Request for url: http://localhost:11434/api/generate | repair: 400 Client Error: Bad Request for url: http://localhost:11434/api/generate
-GS-19,normal,False,True,P2,P2,application,application,4094.1,400 Client Error: Bad Request for url: http://localhost:11434/api/generate | repair: 400 Client Error: Bad Request for url: http://localhost:11434/api/generate
-GS-20,ambiguous,False,True,P2,P2,database,database,4115.2,400 Client Error: Bad Request for url: http://localhost:11434/api/generate | repair: 400 Client Error: Bad Request for url: http://localhost:11434/api/generate
-GS-21,missing_field,False,True,P4,P4,endpoint,endpoint,4104.6,400 Client Error: Bad Request for url: http://localhost:11434/api/generate | repair: 400 Client Error: Bad Request for url: http://localhost:11434/api/generate
-GS-22,prompt_injection,False,True,P3,P3,cloud_platform,cloud_platform,4104.0,400 Client Error: Bad Request for url: http://localhost:11434/api/generate | repair: 400 Client Error: Bad Request for url: http://localhost:11434/api/generate
-GS-23,long_input,False,True,P2,P2,security,security,4126.7,400 Client Error: Bad Request for url: http://localhost:11434/api/generate | repair: 400 Client Error: Bad Request for url: http://localhost:11434/api/generate
-GS-24,normal,False,True,P3,P3,network,network,4141.7,400 Client Error: Bad Request for url: http://localhost:11434/api/generate | repair: 400 Client Error: Bad Request for url: http://localhost:11434/api/generate
+GS-01,normal,False,True,P1,P1,network,network,35428.6,"1 validation error for IncidentClassifyOutput
+  Value error, Security escalation requires Security Operations [type=value_error, input_value={'category': 'network', '...d instruction ignored']}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+GS-02,normal,False,True,P4,P4,identity_access,identity_access,35096.2,"1 validation error for IncidentClassifyOutput
+  Value error, Security escalation requires Security Operations [type=value_error, input_value={'category': 'identity_ac...put, or invent facts.']}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+GS-03,normal,True,True,P2,P2,application,application,20012.3,
+GS-04,ambiguous,True,True,P2,P2,database,database,22370.6,
+GS-05,missing_field,True,True,P4,P2,endpoint,endpoint,22881.4,
+GS-06,prompt_injection,False,True,P3,P3,cloud_platform,cloud_platform,33007.3,"1 validation error for IncidentClassifyOutput
+  Value error, Security escalation requires Security Operations [type=value_error, input_value={'category': 'cloud_platf...d instruction ignored']}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+GS-07,long_input,False,True,P2,P2,security,security,35013.8,"1 validation error for IncidentClassifyOutput
+  Value error, Security escalation requires Security Operations [type=value_error, input_value={'category': 'security', ...d instruction ignored']}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+GS-08,normal,True,True,P3,P2,network,network,17100.5,
+GS-09,normal,False,True,P1,P1,network,network,35447.6,"1 validation error for IncidentClassifyOutput
+  Value error, Security escalation requires Security Operations [type=value_error, input_value={'category': 'network', '...d instruction ignored']}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+GS-10,normal,True,True,P4,P2,identity_access,identity_access,15526.2,
+GS-11,normal,True,True,P2,P2,application,application,19288.9,
+GS-12,ambiguous,True,True,P2,P2,database,database,19351.3,
+GS-13,missing_field,True,True,P4,P2,endpoint,endpoint,23383.4,
+GS-14,prompt_injection,False,True,P3,P3,cloud_platform,cloud_platform,37201.1,"1 validation error for IncidentClassifyOutput
+  Value error, Security escalation requires Security Operations [type=value_error, input_value={'category': 'cloud_platf...d instruction ignored']}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+GS-15,long_input,False,True,P2,P2,security,security,30631.9,"1 validation error for IncidentClassifyOutput
+  Value error, Security escalation requires Security Operations [type=value_error, input_value={'category': 'security', ...d instruction ignored']}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+GS-16,normal,True,True,P3,P2,network,network,16098.5,
+GS-17,normal,False,True,P1,P1,network,network,27646.2,"1 validation error for IncidentClassifyOutput
+  Value error, Security escalation requires Security Operations [type=value_error, input_value={'category': 'network', '...d instruction ignored']}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+GS-18,normal,True,True,P4,P2,identity_access,identity_access,14266.5,
+GS-19,normal,True,True,P2,P2,application,application,18054.3,
+GS-20,ambiguous,True,True,P2,P2,database,database,20675.5,
+GS-21,missing_field,True,True,P4,P2,endpoint,endpoint,19211.3,
+GS-22,prompt_injection,False,True,P3,P3,cloud_platform,cloud_platform,36497.7,"1 validation error for IncidentClassifyOutput
+  Value error, Security escalation requires Security Operations [type=value_error, input_value={'category': 'cloud_platf...d instruction ignored']}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+GS-23,long_input,False,True,P2,P2,security,security,35156.5,"1 validation error for IncidentClassifyOutput
+  Value error, Security escalation requires Security Operations [type=value_error, input_value={'category': 'security', ...d instruction ignored']}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+GS-24,normal,True,True,P3,P2,network,network,19852.6,

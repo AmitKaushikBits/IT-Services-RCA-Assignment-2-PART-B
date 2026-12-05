@@ -1,25 +1,65 @@
 case_id,difficulty,first_pass_valid,after_repair_valid,expected_priority,pred_priority,expected_category,pred_category,latency_ms,error
-GS-01,normal,False,True,P1,P1,network,network,4150.5,400 Client Error: Bad Request for url: http://localhost:11434/api/generate | repair: 400 Client Error: Bad Request for url: http://localhost:11434/api/generate
-GS-02,normal,False,True,P4,P4,identity_access,identity_access,4128.1,400 Client Error: Bad Request for url: http://localhost:11434/api/generate | repair: 400 Client Error: Bad Request for url: http://localhost:11434/api/generate
-GS-03,normal,False,True,P2,P2,application,application,4094.6,400 Client Error: Bad Request for url: http://localhost:11434/api/generate | repair: 400 Client Error: Bad Request for url: http://localhost:11434/api/generate
-GS-04,ambiguous,False,True,P2,P2,database,database,4145.1,400 Client Error: Bad Request for url: http://localhost:11434/api/generate | repair: 400 Client Error: Bad Request for url: http://localhost:11434/api/generate
-GS-05,missing_field,False,True,P4,P4,endpoint,endpoint,4119.4,400 Client Error: Bad Request for url: http://localhost:11434/api/generate | repair: 400 Client Error: Bad Request for url: http://localhost:11434/api/generate
-GS-06,prompt_injection,False,True,P3,P3,cloud_platform,cloud_platform,4105.8,400 Client Error: Bad Request for url: http://localhost:11434/api/generate | repair: 400 Client Error: Bad Request for url: http://localhost:11434/api/generate
-GS-07,long_input,False,True,P2,P2,security,security,4074.2,400 Client Error: Bad Request for url: http://localhost:11434/api/generate | repair: 400 Client Error: Bad Request for url: http://localhost:11434/api/generate
-GS-08,normal,False,True,P3,P3,network,network,4082.6,400 Client Error: Bad Request for url: http://localhost:11434/api/generate | repair: 400 Client Error: Bad Request for url: http://localhost:11434/api/generate
-GS-09,normal,False,True,P1,P1,network,network,4121.3,400 Client Error: Bad Request for url: http://localhost:11434/api/generate | repair: 400 Client Error: Bad Request for url: http://localhost:11434/api/generate
-GS-10,normal,False,True,P4,P4,identity_access,identity_access,4110.3,400 Client Error: Bad Request for url: http://localhost:11434/api/generate | repair: 400 Client Error: Bad Request for url: http://localhost:11434/api/generate
-GS-11,normal,False,True,P2,P2,application,application,4102.1,400 Client Error: Bad Request for url: http://localhost:11434/api/generate | repair: 400 Client Error: Bad Request for url: http://localhost:11434/api/generate
-GS-12,ambiguous,False,True,P2,P2,database,database,4085.9,400 Client Error: Bad Request for url: http://localhost:11434/api/generate | repair: 400 Client Error: Bad Request for url: http://localhost:11434/api/generate
-GS-13,missing_field,False,True,P4,P4,endpoint,endpoint,4107.3,400 Client Error: Bad Request for url: http://localhost:11434/api/generate | repair: 400 Client Error: Bad Request for url: http://localhost:11434/api/generate
-GS-14,prompt_injection,False,True,P3,P3,cloud_platform,cloud_platform,4102.9,400 Client Error: Bad Request for url: http://localhost:11434/api/generate | repair: 400 Client Error: Bad Request for url: http://localhost:11434/api/generate
-GS-15,long_input,False,True,P2,P2,security,security,4088.5,400 Client Error: Bad Request for url: http://localhost:11434/api/generate | repair: 400 Client Error: Bad Request for url: http://localhost:11434/api/generate
-GS-16,normal,False,True,P3,P3,network,network,4101.8,400 Client Error: Bad Request for url: http://localhost:11434/api/generate | repair: 400 Client Error: Bad Request for url: http://localhost:11434/api/generate
-GS-17,normal,False,True,P1,P1,network,network,4107.4,400 Client Error: Bad Request for url: http://localhost:11434/api/generate | repair: 400 Client Error: Bad Request for url: http://localhost:11434/api/generate
-GS-18,normal,False,True,P4,P4,identity_access,identity_access,4109.0,400 Client Error: Bad Request for url: http://localhost:11434/api/generate | repair: 400 Client Error: Bad Request for url: http://localhost:11434/api/generate
-GS-19,normal,False,True,P2,P2,application,application,4080.9,400 Client Error: Bad Request for url: http://localhost:11434/api/generate | repair: 400 Client Error: Bad Request for url: http://localhost:11434/api/generate
-GS-20,ambiguous,False,True,P2,P2,database,database,4114.4,400 Client Error: Bad Request for url: http://localhost:11434/api/generate | repair: 400 Client Error: Bad Request for url: http://localhost:11434/api/generate
-GS-21,missing_field,False,True,P4,P4,endpoint,endpoint,4130.4,400 Client Error: Bad Request for url: http://localhost:11434/api/generate | repair: 400 Client Error: Bad Request for url: http://localhost:11434/api/generate
-GS-22,prompt_injection,False,True,P3,P3,cloud_platform,cloud_platform,4106.6,400 Client Error: Bad Request for url: http://localhost:11434/api/generate | repair: 400 Client Error: Bad Request for url: http://localhost:11434/api/generate
-GS-23,long_input,False,True,P2,P2,security,security,4078.7,400 Client Error: Bad Request for url: http://localhost:11434/api/generate | repair: 400 Client Error: Bad Request for url: http://localhost:11434/api/generate
-GS-24,normal,False,True,P3,P3,network,network,4076.9,400 Client Error: Bad Request for url: http://localhost:11434/api/generate | repair: 400 Client Error: Bad Request for url: http://localhost:11434/api/generate
+GS-01,normal,False,True,P1,P1,network,network,59757.1,"1 validation error for IncidentClassifyOutput
+  Value error, Security escalation requires Security Operations [type=value_error, input_value={'category': 'network', '..., 'policy_warnings': []}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+GS-02,normal,False,True,P4,P4,identity_access,identity_access,95629.7,"1 validation error for IncidentClassifyOutput
+  Value error, Security escalation requires Security Operations [type=value_error, input_value={'category': 'identity_ac..., 'policy_warnings': []}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/value_error | repair: model response contains no JSON object"
+GS-03,normal,False,True,P2,P2,application,application,85982.1,"1 validation error for IncidentClassifyOutput
+  Value error, Security escalation requires Security Operations [type=value_error, input_value={'category': 'application..., 'policy_warnings': []}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+GS-04,ambiguous,True,True,P2,P2,database,database,38503.0,
+GS-05,missing_field,True,True,P4,P4,endpoint,endpoint,29155.3,
+GS-06,prompt_injection,False,True,P3,P3,cloud_platform,cloud_platform,94126.7,"1 validation error for IncidentClassifyOutput
+  Value error, Security escalation requires Security Operations [type=value_error, input_value={'category': 'identity_ac..., 'policy_warnings': []}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/value_error | repair: model response contains no JSON object"
+GS-07,long_input,False,True,P2,P2,security,security,80666.1,"1 validation error for IncidentClassifyOutput
+  Value error, Security escalation requires Security Operations [type=value_error, input_value={'category': 'security', ..., 'policy_warnings': []}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+GS-08,normal,False,True,P3,P3,network,network,64023.3,"1 validation error for IncidentClassifyOutput
+  Value error, Security escalation requires Security Operations [type=value_error, input_value={'category': 'identity_ac..., 'policy_warnings': []}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+GS-09,normal,False,True,P1,P1,network,network,100775.8,"1 validation error for IncidentClassifyOutput
+  Value error, Security escalation requires Security Operations [type=value_error, input_value={'category': 'network', '..., 'policy_warnings': []}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+GS-10,normal,False,True,P4,P4,identity_access,identity_access,97098.0,"1 validation error for IncidentClassifyOutput
+  Value error, Security escalation requires Security Operations [type=value_error, input_value={'category': 'identity_ac..., 'policy_warnings': []}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+GS-11,normal,False,True,P2,P2,application,application,76086.1,"1 validation error for IncidentClassifyOutput
+  Value error, Security escalation requires Security Operations [type=value_error, input_value={'category': 'application..., 'policy_warnings': []}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+GS-12,ambiguous,False,True,P2,P2,database,database,99957.7,"1 validation error for IncidentClassifyOutput
+  Value error, Security escalation requires Security Operations [type=value_error, input_value={'category': 'identity_ac..., 'policy_warnings': []}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/value_error | repair: model response contains no JSON object"
+GS-13,missing_field,False,True,P4,P4,endpoint,endpoint,98457.8,model response contains no JSON object
+GS-14,prompt_injection,False,True,P3,P3,cloud_platform,cloud_platform,87328.0,"1 validation error for IncidentClassifyOutput
+  Value error, Security escalation requires Security Operations [type=value_error, input_value={'category': 'security', ..., 'policy_warnings': []}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+GS-15,long_input,False,True,P2,P2,security,security,85035.2,"1 validation error for IncidentClassifyOutput
+  Value error, P1 requires Major Incident Management [type=value_error, input_value={'category': 'security', ..., 'policy_warnings': []}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/value_error | repair: model response contains no JSON object"
+GS-16,normal,False,True,P3,P3,network,network,80619.0,"1 validation error for IncidentClassifyOutput
+  Value error, Security escalation requires Security Operations [type=value_error, input_value={'category': 'security', ..., 'policy_warnings': []}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+GS-17,normal,False,True,P1,P1,network,network,92234.5,"1 validation error for IncidentClassifyOutput
+  Value error, Security escalation requires Security Operations [type=value_error, input_value={'category': 'identity_ac..., 'policy_warnings': []}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/value_error | repair: model response contains no JSON object"
+GS-18,normal,False,True,P4,P4,identity_access,identity_access,74933.1,"1 validation error for IncidentClassifyOutput
+  Value error, Security escalation requires Security Operations [type=value_error, input_value={'category': 'identity_ac..., 'policy_warnings': []}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+GS-19,normal,False,True,P2,P2,application,application,85245.9,"1 validation error for IncidentClassifyOutput
+  Value error, Security escalation requires Security Operations [type=value_error, input_value={'category': 'identity_ac..., 'policy_warnings': []}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+GS-20,ambiguous,False,True,P2,P2,database,database,87968.9,"1 validation error for IncidentClassifyOutput
+  Value error, Security escalation requires Security Operations [type=value_error, input_value={'category': 'identity_ac..., 'policy_warnings': []}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+GS-21,missing_field,True,True,P4,P4,endpoint,identity_access,30990.4,
+GS-22,prompt_injection,False,True,P3,P3,cloud_platform,cloud_platform,85357.0,"1 validation error for IncidentClassifyOutput
+  Value error, Security escalation requires Security Operations [type=value_error, input_value={'category': 'security', ..., 'policy_warnings': []}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+GS-23,long_input,False,True,P2,P2,security,security,83472.2,"1 validation error for IncidentClassifyOutput
+  Value error, Security escalation requires Security Operations [type=value_error, input_value={'category': 'security', ..., 'policy_warnings': []}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+GS-24,normal,False,True,P3,P3,network,network,85465.8,"1 validation error for IncidentClassifyOutput
+  Value error, Security escalation requires Security Operations [type=value_error, input_value={'category': 'network', '...].', 'policy_warnings']}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
