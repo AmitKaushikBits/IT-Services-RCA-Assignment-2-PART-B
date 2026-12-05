@@ -1,0 +1,15 @@
+provider: ollama
+base_url: http://localhost:11434
+models:
+  qwen2.5-1.5b-instruct:
+    ollama_name: qwen2.5:1.5b-instruct-q4_K_M
+    family: Qwen
+    cpu_note: practical on 8 GB RAM; expected 1-8 tok/s depending on CPU
+  deepseek-r1-distill-qwen-1.5b:
+    ollama_name: deepseek-r1:1.5b-qwen-distill-q4_K_M
+    family: DeepSeek
+    cpu_note: practical on 8 GB RAM but reasoning output can increase latency
+  gpt-oss-20b:
+    ollama_name: gpt-oss:20b
+    family: gpt-oss
+    cpu_note: requirement-compliant but not a basic CPU model; typically needs about 16 GB+ free RAM and is slow on CPU. Use a hosted open-weight endpoint if local hardware is insufficient.

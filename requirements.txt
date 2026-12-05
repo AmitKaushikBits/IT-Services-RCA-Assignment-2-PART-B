@@ -1,0 +1,7 @@
+pydantic>=2.7,<3
+PyYAML>=6
+Jinja2>=3.1
+requests>=2.31
+transformers>=4.45
+sentencepiece>=0.2
+pytest>=8

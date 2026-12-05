@@ -1,0 +1,11 @@
+{
+  "model": "qwen2.5-1.5b-instruct",
+  "prompt_version": "1.1.0",
+  "cases": 24,
+  "schema_first_pass": 0.0,
+  "schema_after_repair": 1.0,
+  "priority_macro_f1": 1.0,
+  "category_macro_f1": 1.0,
+  "p50_ms": 4106.75,
+  "p95_ms": 4141.7
+}
