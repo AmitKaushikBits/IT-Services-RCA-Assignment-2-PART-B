@@ -1,5 +1,5 @@
 from registry import PromptRegistry
-from eval.evaluate import finalize_classification, parse_json
+from eval.evaluate import build_repair_prompt, finalize_classification, parse_json
 
 
 def test_versions():
@@ -21,7 +21,30 @@ def test_parse_json_rejects_missing_object():
         parse_json("plain text")
 
 
+def test_parse_json_rejects_non_object_json():
+    import pytest
+
+    with pytest.raises(ValueError, match="must contain a JSON object"):
+        parse_json('[{"priority":"P1"}]')
+
+
+def test_repair_prompt_includes_validation_failure_and_invalid_output():
+    prompt = build_repair_prompt(
+        {"type": "object"},
+        {"service_domain": "network", "impact": "high", "urgency": "high"},
+        '{"security_escalation": true}',
+        "Security escalation requires Security Operations",
+    )
+
+    assert '"service_domain":"network"' in prompt
+    assert "Security escalation requires Security Operations" in prompt
+    assert '{"security_escalation": true}' in prompt
+    assert "Return only one JSON object" in prompt
+
+
 def test_policy_repair_produces_valid_security_routing():
+    from schemas.models import IncidentClassifyOutput
+
     incident = {
         "service_domain": "security",
         "impact": "low",
@@ -38,6 +61,7 @@ def test_policy_repair_produces_valid_security_routing():
     assert pred["escalation_team"] == ["Security Operations"]
     assert pred["security_escalation"] is True
     assert len(pred["rationale"]) <= 400
+    IncidentClassifyOutput.model_validate(pred)
 
 
 def test_classifier_schema_requires_escalation_and_warnings():

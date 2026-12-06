@@ -192,6 +192,7 @@ The harness measures:
 - per-case error text.
 
 Macro-F1 provides label-balanced category and priority scores across the gold cases. Schema repair should always be reported separately from first-pass validity.
+After-repair validity requires a parseable JSON object from the first or repair response; policy normalization does not turn a missing or unparseable model response into a successful repair.
 
 Recommended regression gates:
 
