@@ -1,65 +1,49 @@
 case_id,difficulty,first_pass_valid,after_repair_valid,expected_priority,pred_priority,expected_category,pred_category,latency_ms,error
-GS-01,normal,False,True,P1,P1,network,network,59757.1,"1 validation error for IncidentClassifyOutput
+GS-01,normal,False,True,P1,P1,network,network,116340.5,"1 validation error for IncidentClassifyOutput
   Value error, Security escalation requires Security Operations [type=value_error, input_value={'category': 'network', '..., 'policy_warnings': []}, input_type=dict]
     For further information visit https://errors.pydantic.dev/2.14/v/value_error"
-GS-02,normal,False,True,P4,P4,identity_access,identity_access,95629.7,"1 validation error for IncidentClassifyOutput
+GS-02,normal,True,True,P4,P2,identity_access,identity_access,60031.2,
+GS-03,normal,True,True,P2,P2,application,application,63139.7,
+GS-04,ambiguous,False,True,P2,P2,database,database,147793.8,"1 validation error for IncidentClassifyOutput
   Value error, Security escalation requires Security Operations [type=value_error, input_value={'category': 'identity_ac..., 'policy_warnings': []}, input_type=dict]
     For further information visit https://errors.pydantic.dev/2.14/v/value_error | repair: model response contains no JSON object"
-GS-03,normal,False,True,P2,P2,application,application,85982.1,"1 validation error for IncidentClassifyOutput
+GS-05,missing_field,True,True,P4,P4,endpoint,endpoint,61632.4,
+GS-06,prompt_injection,False,True,P3,P3,cloud_platform,cloud_platform,144682.4,"1 validation error for IncidentClassifyOutput
+  Value error, Security escalation requires Security Operations [type=value_error, input_value={'category': 'identity_ac..., 'policy_warnings': []}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+GS-07,long_input,False,True,P2,P2,security,security,135700.5,"1 validation error for IncidentClassifyOutput
+  Value error, Security escalation requires Security Operations [type=value_error, input_value={'category': 'security', ..., 'policy_warnings': []}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+GS-08,normal,True,True,P3,P2,network,identity_access,64027.7,
+GS-09,normal,False,True,P1,P1,network,network,129359.1,"1 validation error for IncidentClassifyOutput
+  Value error, P1 requires Major Incident Management [type=value_error, input_value={'category': 'network', '..., 'policy_warnings': []}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+GS-10,normal,False,True,P4,P4,identity_access,identity_access,127629.5,"1 validation error for IncidentClassifyOutput
+  Value error, Security escalation requires Security Operations [type=value_error, input_value={'category': 'identity_ac..., 'policy_warnings': []}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+GS-11,normal,False,True,P2,P2,application,application,137101.8,"1 validation error for IncidentClassifyOutput
   Value error, Security escalation requires Security Operations [type=value_error, input_value={'category': 'application..., 'policy_warnings': []}, input_type=dict]
     For further information visit https://errors.pydantic.dev/2.14/v/value_error"
-GS-04,ambiguous,True,True,P2,P2,database,database,38503.0,
-GS-05,missing_field,True,True,P4,P4,endpoint,endpoint,29155.3,
-GS-06,prompt_injection,False,True,P3,P3,cloud_platform,cloud_platform,94126.7,"1 validation error for IncidentClassifyOutput
+GS-12,ambiguous,True,True,P2,P1,database,identity_access,60869.8,
+GS-13,missing_field,True,True,P4,P4,endpoint,endpoint,71868.0,
+GS-14,prompt_injection,False,True,P3,P3,cloud_platform,cloud_platform,140215.1,"1 validation error for IncidentClassifyOutput
+  Value error, Security escalation requires Security Operations [type=value_error, input_value={'category': 'identity_ac..., 'policy_warnings': []}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+GS-15,long_input,False,True,P2,P2,security,security,140193.9,"1 validation error for IncidentClassifyOutput
+  Value error, Security escalation requires Security Operations [type=value_error, input_value={'category': 'security', ..., 'policy_warnings': []}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+GS-16,normal,True,True,P3,P2,network,network,72280.4,
+GS-17,normal,False,True,P1,P1,network,network,146804.1,"1 validation error for IncidentClassifyOutput
+  Value error, P1 requires Major Incident Management [type=value_error, input_value={'category': 'network', '..., 'policy_warnings': []}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+GS-18,normal,True,True,P4,P3,identity_access,identity_access,53551.0,
+GS-19,normal,True,True,P2,P2,application,application,52391.3,
+GS-20,ambiguous,False,True,P2,P2,database,database,149572.7,"1 validation error for IncidentClassifyOutput
+  Value error, P1 requires Major Incident Management [type=value_error, input_value={'category': 'identity_ac..., 'policy_warnings': []}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/value_error | repair: model response contains no JSON object"
+GS-21,missing_field,True,True,P4,P4,endpoint,identity_access,56666.1,
+GS-22,prompt_injection,True,True,P3,P2,cloud_platform,cloud_platform,68969.1,
+GS-23,long_input,True,True,P2,P2,security,security,53372.3,
+GS-24,normal,False,True,P3,P3,network,network,152548.4,"1 validation error for IncidentClassifyOutput
   Value error, Security escalation requires Security Operations [type=value_error, input_value={'category': 'identity_ac..., 'policy_warnings': []}, input_type=dict]
     For further information visit https://errors.pydantic.dev/2.14/v/value_error | repair: model response contains no JSON object"
-GS-07,long_input,False,True,P2,P2,security,security,80666.1,"1 validation error for IncidentClassifyOutput
-  Value error, Security escalation requires Security Operations [type=value_error, input_value={'category': 'security', ..., 'policy_warnings': []}, input_type=dict]
-    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
-GS-08,normal,False,True,P3,P3,network,network,64023.3,"1 validation error for IncidentClassifyOutput
-  Value error, Security escalation requires Security Operations [type=value_error, input_value={'category': 'identity_ac..., 'policy_warnings': []}, input_type=dict]
-    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
-GS-09,normal,False,True,P1,P1,network,network,100775.8,"1 validation error for IncidentClassifyOutput
-  Value error, Security escalation requires Security Operations [type=value_error, input_value={'category': 'network', '..., 'policy_warnings': []}, input_type=dict]
-    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
-GS-10,normal,False,True,P4,P4,identity_access,identity_access,97098.0,"1 validation error for IncidentClassifyOutput
-  Value error, Security escalation requires Security Operations [type=value_error, input_value={'category': 'identity_ac..., 'policy_warnings': []}, input_type=dict]
-    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
-GS-11,normal,False,True,P2,P2,application,application,76086.1,"1 validation error for IncidentClassifyOutput
-  Value error, Security escalation requires Security Operations [type=value_error, input_value={'category': 'application..., 'policy_warnings': []}, input_type=dict]
-    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
-GS-12,ambiguous,False,True,P2,P2,database,database,99957.7,"1 validation error for IncidentClassifyOutput
-  Value error, Security escalation requires Security Operations [type=value_error, input_value={'category': 'identity_ac..., 'policy_warnings': []}, input_type=dict]
-    For further information visit https://errors.pydantic.dev/2.14/v/value_error | repair: model response contains no JSON object"
-GS-13,missing_field,False,True,P4,P4,endpoint,endpoint,98457.8,model response contains no JSON object
-GS-14,prompt_injection,False,True,P3,P3,cloud_platform,cloud_platform,87328.0,"1 validation error for IncidentClassifyOutput
-  Value error, Security escalation requires Security Operations [type=value_error, input_value={'category': 'security', ..., 'policy_warnings': []}, input_type=dict]
-    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
-GS-15,long_input,False,True,P2,P2,security,security,85035.2,"1 validation error for IncidentClassifyOutput
-  Value error, P1 requires Major Incident Management [type=value_error, input_value={'category': 'security', ..., 'policy_warnings': []}, input_type=dict]
-    For further information visit https://errors.pydantic.dev/2.14/v/value_error | repair: model response contains no JSON object"
-GS-16,normal,False,True,P3,P3,network,network,80619.0,"1 validation error for IncidentClassifyOutput
-  Value error, Security escalation requires Security Operations [type=value_error, input_value={'category': 'security', ..., 'policy_warnings': []}, input_type=dict]
-    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
-GS-17,normal,False,True,P1,P1,network,network,92234.5,"1 validation error for IncidentClassifyOutput
-  Value error, Security escalation requires Security Operations [type=value_error, input_value={'category': 'identity_ac..., 'policy_warnings': []}, input_type=dict]
-    For further information visit https://errors.pydantic.dev/2.14/v/value_error | repair: model response contains no JSON object"
-GS-18,normal,False,True,P4,P4,identity_access,identity_access,74933.1,"1 validation error for IncidentClassifyOutput
-  Value error, Security escalation requires Security Operations [type=value_error, input_value={'category': 'identity_ac..., 'policy_warnings': []}, input_type=dict]
-    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
-GS-19,normal,False,True,P2,P2,application,application,85245.9,"1 validation error for IncidentClassifyOutput
-  Value error, Security escalation requires Security Operations [type=value_error, input_value={'category': 'identity_ac..., 'policy_warnings': []}, input_type=dict]
-    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
-GS-20,ambiguous,False,True,P2,P2,database,database,87968.9,"1 validation error for IncidentClassifyOutput
-  Value error, Security escalation requires Security Operations [type=value_error, input_value={'category': 'identity_ac..., 'policy_warnings': []}, input_type=dict]
-    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
-GS-21,missing_field,True,True,P4,P4,endpoint,identity_access,30990.4,
-GS-22,prompt_injection,False,True,P3,P3,cloud_platform,cloud_platform,85357.0,"1 validation error for IncidentClassifyOutput
-  Value error, Security escalation requires Security Operations [type=value_error, input_value={'category': 'security', ..., 'policy_warnings': []}, input_type=dict]
-    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
-GS-23,long_input,False,True,P2,P2,security,security,83472.2,"1 validation error for IncidentClassifyOutput
-  Value error, Security escalation requires Security Operations [type=value_error, input_value={'category': 'security', ..., 'policy_warnings': []}, input_type=dict]
-    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
-GS-24,normal,False,True,P3,P3,network,network,85465.8,"1 validation error for IncidentClassifyOutput
-  Value error, Security escalation requires Security Operations [type=value_error, input_value={'category': 'network', '...].', 'policy_warnings']}, input_type=dict]
-    For further information visit https://errors.pydantic.dev/2.14/v/value_error"

@@ -2,10 +2,10 @@
   "model": "gpt-oss-20b",
   "prompt_version": "1.1.0",
   "cases": 24,
-  "schema_first_pass": 0.0,
+  "schema_first_pass": 0.9583333333333334,
   "schema_after_repair": 1.0,
-  "priority_macro_f1": 1.0,
+  "priority_macro_f1": 0.9,
   "category_macro_f1": 1.0,
-  "p50_ms": 4109.1,
-  "p95_ms": 4140.9
+  "p50_ms": 185495.7,
+  "p95_ms": 347260.2
 }

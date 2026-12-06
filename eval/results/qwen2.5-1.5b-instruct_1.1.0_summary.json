@@ -2,10 +2,10 @@
   "model": "qwen2.5-1.5b-instruct",
   "prompt_version": "1.1.0",
   "cases": 24,
-  "schema_first_pass": 0.5833333333333334,
+  "schema_first_pass": 0.5416666666666666,
   "schema_after_repair": 1.0,
-  "priority_macro_f1": 0.6611721611721612,
+  "priority_macro_f1": 0.7125,
   "category_macro_f1": 1.0,
-  "p50_ms": 22626.0,
-  "p95_ms": 36497.7
+  "p50_ms": 39132.2,
+  "p95_ms": 63752.8
 }

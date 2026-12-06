@@ -2,10 +2,10 @@
   "model": "deepseek-r1-distill-qwen-1.5b",
   "prompt_version": "1.1.0",
   "cases": 24,
-  "schema_first_pass": 0.125,
+  "schema_first_pass": 0.5,
   "schema_after_repair": 1.0,
-  "priority_macro_f1": 1.0,
-  "category_macro_f1": 0.9510204081632654,
-  "p50_ms": 85301.45,
-  "p95_ms": 99957.7
+  "priority_macro_f1": 0.7547619047619047,
+  "category_macro_f1": 0.8822510822510823,
+  "p50_ms": 94310.45,
+  "p95_ms": 149572.7
 }

@@ -1,3 +1,4 @@
+# BITS Pilani PCAM ZG516 – Applied Generative AI | Assignment 2, Part B
 # IT Services Incident-to-RCA Prompt Registry
 
 A versioned, schema-driven system for converting synthetic IT incident tickets into validated Root Cause Analysis (RCA) reports. The project demonstrates prompt engineering, model evaluation, structured LLM outputs, prompt-injection resistance, responsible AI controls, and reproducible ITSM decision support.
